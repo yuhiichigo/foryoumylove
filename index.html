@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="hearts"></div>
+
+    <!-- PASSWORD SCREEN -->
+    <section id="passwordScreen" class="screen active">
+        <div class="card">
+            <div class="moon">☾</div>
+            <h1>A Little Surprise</h1>
+            <p class="subtitle">A tiny website made with lots of love, just for you.</p>
+
+            <div class="heart-icon">♡</div>
+
+            <form id="passwordForm">
+                <input type="password" id="password"
+                    placeholder="Enter our special password"
+                    autocomplete="off" required>
+
+                <p class="hint">Hint: The day you said yes to me. ♡</p>
+
+                <button type="submit">Unlock My Heart ♡</button>
+                <p id="errorMessage"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcomeScreen" class="screen">
+        <div class="card">
+            <div class="moon">☾</div>
+            <h1>Hello, My Love!</h1>
+            <p class="subtitle">
+                I made something special for you.<br>
+                Every little part of this website carries a piece of my heart.
+            </p>
+
+            <div class="heart-icon">♡</div>
+
+            <p>Are you ready for your little surprise?</p>
+            <button onclick="showScreen('letterScreen')">
+                Open Your Surprise ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- LOVE LETTER SCREEN -->
+    <section id="letterScreen" class="screen">
+        <div class="card">
+            <h1>A Letter For You</h1>
+            <p class="subtitle">Tap the envelope to open it. ♡</p>
+
+            <div class="envelope" id="envelope" onclick="toggleLetter()">
+                <div class="env-back"></div>
+                <div class="env-flap"></div>
+                <div class="env-front"></div>
+                <div class="env-heart">♡</div>
+            </div>
+
+            <div class="letter" id="letter">
+                <h2>My Dearest Love,</h2>
+                <p>
+                    I still can't believe that you came into my life
+                    and became someone so special to me.
+                </p>
+                <p>
+                    Thank you for saying yes to me on December 22.
+                    That simple moment became one of my favorite memories.
+                </p>
+                <p>
+                    I may not have everything right now, but I promise
+                    to keep giving you my time, effort, honesty, and love.
+                    I want to grow with you and become someone you can
+                    always feel safe and happy with.
+                </p>
+                <p>
+                    You are not just someone I love.
+                    You are someone I genuinely want to build beautiful
+                    memories with.
+                </p>
+                <p class="signature">With all my love,<br>Your person ♡</p>
+            </div>
+
+            <button onclick="showScreen('counterScreen')">
+                Continue ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- ANNIVERSARY COUNTER -->
+    <section id="counterScreen" class="screen">
+        <div class="card">
+            <h1>Our Little Timeline ♡</h1>
+            <p class="subtitle">Every second with you is a memory.</p>
+
+            <div class="counter-box">
+                <div class="counter-item">
+                    <span id="days">0</span>
+                    <small>Days</small>
+                </div>
+                <div class="counter-item">
+                    <span id="hours">0</span>
+                    <small>Hours</small>
+                </div>
+                <div class="counter-item">
+                    <span id="minutes">0</span>
+                    <small>Minutes</small>
+                </div>
+                <div class="counter-item">
+                    <span id="seconds">0</span>
+                    <small>Seconds</small>
+                </div>
+            </div>
+
+            <p class="sweet-text">
+                Since December 22, 2026 ♡
+            </p>
+
+            <p>
+                And this is only the beginning of our story.
+            </p>
+
+            <button onclick="showScreen('openWhenScreen')">
+                A Few More Things ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- OPEN WHEN -->
+    <section id="openWhenScreen" class="screen">
+        <div class="card">
+            <h1>Open When... ♡</h1>
+            <p class="subtitle">
+                A little something for every kind of day.
+            </p>
+
+            <div class="when-buttons">
+                <button onclick="openWhen('sad')">You're Feeling Sad</button>
+                <button onclick="openWhen('tired')">You're Feeling Tired</button>
+                <button onclick="openWhen('missing')">You Miss Me</button>
+                <button onclick="openWhen('overthinking')">You're Overthinking</button>
+                <button onclick="openWhen('reassurance')">You Need Reassurance</button>
+            </div>
+
+            <div class="message-box">
+                <h2 id="whenTitle">Choose a little letter ♡</h2>
+                <p id="whenMessage">
+                    I'll always have something sweet to tell you.
+                </p>
+            </div>
+
+            <button onclick="showScreen('loveJarScreen')">
+                Next Surprise ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- LOVE JAR -->
+    <section id="loveJarScreen" class="screen">
+        <div class="card">
+            <h1>Our Little Love Jar</h1>
+            <p class="subtitle">
+                Pick a little note whenever you need a smile.
+            </p>
+
+            <div class="jar" onclick="pickLoveNote()">♡</div>
+
+            <button onclick="pickLoveNote()">Pick a Love Note ♡</button>
+
+            <div class="message-box">
+                <p id="jarMessage">
+                    Your little love note will appear here.
+                </p>
+            </div>
+
+            <button onclick="showScreen('loveMeterScreen')">
+                Check Something Sweet ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- LOVE METER -->
+    <section id="loveMeterScreen" class="screen">
+        <div class="card">
+            <h1>How Much Do I Love You?</h1>
+            <p class="subtitle">Move the slider and see what happens. ♡</p>
+
+            <div class="meter-heart" id="meterHeart">♡</div>
+
+            <input type="range" id="loveSlider"
+                min="0" max="100" value="50">
+
+            <h2 id="loveValue">50%</h2>
+
+            <p id="meterMessage">
+                Just a tiny piece of my love.
+            </p>
+
+            <button onclick="showScreen('futureScreen')">
+                A Message From Our Future ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- FUTURE MESSAGE -->
+    <section id="futureScreen" class="screen">
+        <div class="card">
+            <h1>To Our Future Selves ♡</h1>
+            <p class="subtitle">A little message from today.</p>
+
+            <div class="future-letter">
+                Dear future us,
+                <br><br>
+                I hope we are still choosing each other,
+                even on the days when life gets difficult.
+                <br><br>
+                I hope we have grown into better people,
+                learned how to understand each other more,
+                and kept the promises we made today.
+                <br><br>
+                I hope we still laugh at silly things,
+                share little stories about our days,
+                and find happiness in the simplest moments.
+                <br><br>
+                No matter how much life changes,
+                I hope we never forget how happy we were
+                when our story first began.
+                <br><br>
+                With love from our younger selves. ♡
+            </div>
+
+            <button onclick="showScreen('finalScreen')">
+                One Last Surprise ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- FINAL SCREEN -->
+    <section id="finalScreen" class="screen">
+        <div class="card">
+            <div class="moon">☾</div>
+            <h1>One Last Thing...</h1>
+
+            <div class="big-heart">♥</div>
+
+            <p class="subtitle">
+                Thank you for being part of my life.
+            </p>
+
+            <p>
+                I love you more than this little website could ever say.
+                <br><br>
+                Here's to more memories, more laughter,
+                more understanding, and more days with you.
+            </p>
+
+            <h2 class="signature">I love you, always. ♡</h2>
+
+            <div class="spotify-player">
+                <p>Our Little Soundtrack ♡</p>
+
+                <iframe
+                    style="border-radius:12px"
+                    src="https://open.spotify.com/embed/track/06IkOr83qPqa3yYvrIjgxp?utm_source=generator"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <button onclick="showScreen('passwordScreen')">
+                Back to the Beginning ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- SECRET LETTER -->
+    <button class="secret-star" onclick="revealSecret()">✦</button>
+
+    <div id="secretLetter" class="secret-letter hidden">
+        <div class="card">
+            <h1>A Secret Just For You ♡</h1>
+            <p>
+                If you found this, here's one more thing I want you to know.
+                <br><br>
+                You don't have to be perfect to be loved by me.
+                You don't have to always be happy or have everything figured out.
+                <br><br>
+                I want to know the real you.
+                The happy you, the tired you, the quiet you,
+                and even the days when you don't know what to say.
+                <br><br>
+                I hope you always remember that you matter,
+                that your feelings matter, and that you deserve
+                kindness and happiness.
+                <br><br>
+                I'm so happy our paths crossed.
+                Thank you for being you. ♡
+            </p>
+
+            <button onclick="revealSecret()">Close Secret Letter</button>
+        </div>
+    </div>
+
+    <footer>
+        Made with love, just for you ♡
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
